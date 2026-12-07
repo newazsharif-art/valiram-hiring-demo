@@ -35,6 +35,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import SlideshowIcon from "@mui/icons-material/Slideshow";
 import CheckIcon from "@mui/icons-material/Check";
+import LogoutIcon from "@mui/icons-material/Logout";
 import type { Role } from "@/domain/types";
 import { api } from "@/lib/api";
 import { useApi, useSession } from "./SessionProvider";
@@ -203,6 +204,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <SlideshowIcon fontSize="small" />
               </ListItemIcon>
               Presenter panel
+            </MenuItem>
+            <MenuItem
+              onClick={async () => {
+                setMenuEl(null);
+                await api.access.signOut().catch(() => undefined);
+                window.location.assign("/login");
+              }}
+            >
+              <ListItemIcon>
+                <LogoutIcon fontSize="small" />
+              </ListItemIcon>
+              Sign out
             </MenuItem>
           </Menu>
         </Toolbar>

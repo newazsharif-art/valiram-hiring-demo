@@ -18,7 +18,7 @@ npx tsc --noEmit
 npm run build && npm start
 ```
 
-Optional settings: copy `.env.example` to `.env.local` (`SIM_DELAY_MS`, `NEXT_PUBLIC_SHOW_SOURCES`, `DATA_MODE`).
+Optional settings: copy `.env.example` to `.env.local` (`SIM_DELAY_MS`, `NEXT_PUBLIC_SHOW_SOURCES`, `DATA_MODE`, `DEMO_ACCESS_CODE`).
 Data lives in memory: restarting the server, or **Presenter panel → Reset demo data**, restores the starting state.
 
 ## Deploy to Vercel
@@ -32,7 +32,13 @@ Serverless instances don't share memory, so on Vercel the store is kept as one J
 
 All viewers share one data set; **Reset demo data** resets it for everyone.
 
-**Roles.** There is no sign-in. Use the user menu (top right) to switch between the three demo personas.
+**Access code.** Set `DEMO_ACCESS_CODE` in the Vercel project's environment variables (Production and Preview) before
+the first deploy: without it the deployed app refuses every request. Visitors enter the code once at `/login`; the
+browser keeps a signed, HttpOnly `vh_access` cookie for 7 days (user menu → **Sign out** clears it). The gate is
+`src/middleware.ts`; it leaves `/api/opus/webhook` open, which is protected by `OPUS_WEBHOOK_SECRET` instead.
+Locally, leave `DEMO_ACCESS_CODE` unset to skip the gate.
+
+**Roles.** There is no per-person sign-in. Use the user menu (top right) to switch between the three demo personas.
 The choice is kept in a `vh_user` cookie.
 
 | Persona | Role | Sees |

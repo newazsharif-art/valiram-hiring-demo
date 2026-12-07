@@ -19,7 +19,7 @@ npm run build && npm start
 
 There is no test suite. Verify changes with lint + typecheck and by driving the app (Presenter panel at `/demo` resets data and triggers simulator actions).
 
-Env (`.env.example` → `.env.local`): `DATA_MODE` (`mock` only; `opus` not built), `SIM_DELAY_MS` (delay of simulated pre-check / posting, default 2500), `NEXT_PUBLIC_SHOW_SOURCES`, optional `KV_REST_API_URL`/`KV_REST_API_TOKEN` (Redis persistence; required on Vercel).
+Env (`.env.example` → `.env.local`): `DATA_MODE` (`mock` only; `opus` not built), `SIM_DELAY_MS` (delay of simulated pre-check / posting, default 2500), `NEXT_PUBLIC_SHOW_SOURCES`, `DEMO_ACCESS_CODE` (shared access code gate in `src/middleware.ts`; unset = off locally, required on Vercel), optional `KV_REST_API_URL`/`KV_REST_API_TOKEN` (Redis persistence; required on Vercel).
 
 ## Architecture
 

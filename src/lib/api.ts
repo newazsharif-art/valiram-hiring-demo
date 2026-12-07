@@ -42,6 +42,7 @@ async function call<T>(schema: z.ZodType<T>, path: string, init?: RequestInit): 
   });
   const json: unknown = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 401 && (json as { error?: string }).error === "access_required") redirectToLogin();
     const e = json as { error?: string; message?: string; field?: string; issues?: { path: string }[] };
     throw new ApiClientError(res.status, e.error ?? "error", e.message ?? `Request failed (${res.status})`, e.field ?? e.issues?.[0]?.path);
   }
@@ -53,6 +54,15 @@ async function call<T>(schema: z.ZodType<T>, path: string, init?: RequestInit): 
   return parsed.data;
 }
 
+/** The demo access cookie is missing or expired (src/middleware.ts): go to the access-code page, then come back. */
+function redirectToLogin() {
+  if (typeof window === "undefined" || window.location.pathname === "/login") return;
+  const next = `${window.location.pathname}${window.location.search}`;
+  window.location.assign(next === "/" ? "/login" : `/login?next=${encodeURIComponent(next)}`);
+}
+
+const OkSchema = z.object({ ok: z.literal(true) });
+
 const post = (body?: unknown): RequestInit => ({ method: "POST", body: body === undefined ? undefined : JSON.stringify(body) });
 
 const CompleteResultSchema = z.object({ task: TaskSchema, requisition: RequisitionSchema });
@@ -60,6 +70,12 @@ const TaskDetailSchema = z.object({ task: TaskSchema, requisition: RequisitionSc
 
 export const api = {
   me: (): Promise<User> => call(UserSchema, "/api/me"),
+
+  /** Demo access gate (DEMO_ACCESS_CODE). Wrong code → ApiClientError 401 `wrong_code`. */
+  access: {
+    signIn: (code: string): Promise<{ ok: true }> => call(OkSchema, "/api/access", post({ code })),
+    signOut: (): Promise<{ ok: true }> => call(OkSchema, "/api/access", { method: "DELETE" }),
+  },
 
   requisitions: {
     list: (q?: { status?: string; q?: string }): Promise<Requisition[]> => {
