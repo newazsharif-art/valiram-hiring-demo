@@ -138,7 +138,7 @@ export default function SettingsPage() {
           )}
           {tab === 3 && (
             <>
-              {head(<>Each section becomes a box on the New requisition form. Title, store, salary and employment type are form fields, not sections. The list is sent to Flow 1, so the AI pre-check checks the same sections. <Tbc>Valiram template TBC</Tbc></>)}
+              {head(<>Each section becomes a box on the New requisition form. Title, store, salary and employment type are form fields, not sections. The list is sent to Flow 1, so the AI pre-check checks the same sections. <Tbc>Company template TBC</Tbc></>)}
               <Grid head={["Section", "Shown to HM as", "Required", "Pre-check rule"]} rows={s.template.sections.map((x) => [x.label, x.shown_as, sw(x.required, `${x.label} required`), x.rule])} />
               <Box sx={{ mt: 2, display: "flex", flexDirection: "column", gap: 1, maxWidth: 640 }}>
                 <TextField label="How to apply (fixed text)" multiline minRows={2} value={howTo ?? s.template.how_to_apply} onChange={(e) => setHowTo(e.target.value)} disabled={!admin} />

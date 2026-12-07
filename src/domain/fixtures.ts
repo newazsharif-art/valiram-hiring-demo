@@ -64,7 +64,7 @@ export function seedSettings(): Settings {
       auto_min: 90,
       review_min: 70,
       shortlisted_email: "You've been shortlisted – next steps",
-      regret_email: "Thank you for your interest in Valiram",
+      regret_email: "Thank you for your interest in joining us",
     },
     users: USERS,
     connections: [
@@ -72,7 +72,7 @@ export function seedSettings(): Settings {
       { name: "Opus Off-Platform webhook (one per workspace)", used_for: "Receives HR verification tasks", status: "mock", status_text: "Demo: simulator delivers tasks in-process" },
       { name: "Opus organisation verified", used_for: "Required for Off-Platform nodes", status: "warn", status_text: "To confirm with Opus" },
       { name: "LinkedIn · Indeed · JobStreet", used_for: "Job posting (partner APIs, after demo)", status: "mock", status_text: "Demo: job post PDF instead" },
-      { name: "Valiram Careers site", used_for: "Job posting (after demo)", status: "mock", status_text: "Demo: job post PDF instead" },
+      { name: "Company careers site", used_for: "Job posting (after demo)", status: "mock", status_text: "Demo: job post PDF instead" },
       { name: "KitaHQ", used_for: "Apply link with requisition ID", status: "mock", status_text: "Mocked in demo" },
       { name: "Slack #recruitment", used_for: "Notifications", status: "mock", status_text: "Mocked in demo (logged to activity)" },
     ],
@@ -286,9 +286,9 @@ export function seedRequisitions(): Requisition[] {
       stage_times: { Submitted: at("2026-11-09 11:00"), AiPrecheck: at("2026-11-12 15:30"), WithHr: at("2026-11-12 15:31"), Rejected: at("2026-11-13 16:55") },
       versions: [{ version: 1, by: "Priya Nair", by_role: "HM", at: at("2026-11-09 11:00"), change: "Submitted", sections: JD_004 }],
       reviews: [
-        { round: 1, outcome: "returned", precheck: { pass: false, at: at("2026-11-09 11:01"), findings: [{ code: "wording", result: "fail", title: "Discriminatory or risky wording", detail: '"Female, below 30": gender and age requirement' }, { code: "valiram", result: "fail", title: "Valiram rules", detail: '"Diploma or degree": no degree demands' }] }, hm: { by: "Priya Nair", at: at("2026-11-10 17:20"), note: "Resubmitted." } },
+        { round: 1, outcome: "returned", precheck: { pass: false, at: at("2026-11-09 11:01"), findings: [{ code: "wording", result: "fail", title: "Discriminatory or risky wording", detail: '"Female, below 30": gender and age requirement' }, { code: "company_rules", result: "fail", title: "Company rules", detail: '"Diploma or degree": no degree demands' }] }, hm: { by: "Priya Nair", at: at("2026-11-10 17:20"), note: "Resubmitted." } },
         { round: 2, outcome: "returned", precheck: { pass: false, at: at("2026-11-10 17:21"), findings: [{ code: "wording", result: "fail", title: "Discriminatory or risky wording", detail: '"Female, below 30" still present' }] }, hm: { by: "Priya Nair", at: at("2026-11-12 15:30"), note: "Senior role needs experience." } },
-        { round: 3, outcome: "rejected", precheck: { pass: true, at: at("2026-11-12 15:31"), findings: [F.sections(), F.wording()] }, hr: { decision: "reject", by: "Siti Rahman", at: at("2026-11-13 16:55"), comments: "Degree requirement and 3-year experience minimum are still not in line with Valiram policy. Please start a new requisition.", edited: false } },
+        { round: 3, outcome: "rejected", precheck: { pass: true, at: at("2026-11-12 15:31"), findings: [F.sections(), F.wording()] }, hr: { decision: "reject", by: "Siti Rahman", at: at("2026-11-13 16:55"), comments: "Degree requirement and 3-year experience minimum are still not in line with company policy. Please start a new requisition.", edited: false } },
       ],
       activity: [
         { at: at("2026-11-09 11:00"), text: "Priya Nair submitted the JD. App started Flow 1." },
@@ -355,9 +355,9 @@ export function seedRequisitions(): Requisition[] {
       stage_times: { Submitted: at("2026-10-29 09:40"), Rejected: at("2026-11-06 17:12") },
       versions: [{ version: 1, by: "Jason Lim", by_role: "HM", at: at("2026-10-29 09:40"), change: "Submitted", sections: JD_021 }],
       reviews: [
-        { round: 1, outcome: "returned", precheck: { pass: false, at: at("2026-10-29 09:41"), findings: [{ code: "valiram", result: "fail", title: "Valiram rules", detail: '"CV required" and "SPM certificate": no CV or SPM demands' }, { code: "wording", result: "fail", title: "Discriminatory or risky wording", detail: '"Chinese speaker only": race/language exclusion' }] } },
+        { round: 1, outcome: "returned", precheck: { pass: false, at: at("2026-10-29 09:41"), findings: [{ code: "company_rules", result: "fail", title: "Company rules", detail: '"CV required" and "SPM certificate": no CV or SPM demands' }, { code: "wording", result: "fail", title: "Discriminatory or risky wording", detail: '"Chinese speaker only": race/language exclusion' }] } },
         { round: 2, outcome: "returned", precheck: { pass: false, at: at("2026-11-03 10:02"), findings: [{ code: "duties", result: "fail", title: '"What you will do" has 1 point; the template asks for at least 3' }] } },
-        { round: 3, outcome: "rejected", precheck: { pass: false, at: at("2026-11-06 17:12"), findings: [{ code: "valiram", result: "fail", title: "Valiram rules", detail: '"CV required" still present' }] } },
+        { round: 3, outcome: "rejected", precheck: { pass: false, at: at("2026-11-06 17:12"), findings: [{ code: "company_rules", result: "fail", title: "Company rules", detail: '"CV required" still present' }] } },
       ],
       activity: [
         { at: at("2026-10-29 09:40"), text: "Jason Lim submitted the JD. App started Flow 1." },
@@ -444,7 +444,7 @@ export const CAST_001: CastRow[] = [
   ["Wei Ling Tan", "weiling.t@example.com", 92, "Confident, polished answers; EN and Mandarin.", ["English", "Mandarin"]],
   ["Mei Chen", "mei.chen@example.com", 88, "Clear and friendly; prefers weekday shifts.", ["English", "BM", "Mandarin", "1 yr retail"]],
   ["Daniel Raj", "daniel.raj@example.com", 84, "Confident, asked good product questions. Available immediately.", ["English", "BM", "Tamil"]],
-  ["Ravi Kumar", "ravi.k@example.com", 81, "Ex-Valiram (2023, Suria KLCC). Calm and experienced.", ["Rehire", "English", "BM"], true],
+  ["Ravi Kumar", "ravi.k@example.com", 81, "Former employee (2023, Suria KLCC). Calm and experienced.", ["Rehire", "English", "BM"], true],
   ["Hafiz Ismail", "hafiz.i@example.com", 76, "Polite; hesitant in English, strong in BM.", ["BM", "Weekends OK"]],
   ["Siew Ping Lee", "siewping.l@example.com", 73, "Short answers; background noise in the video.", ["English", "Mandarin"]],
   ["Arjun Selvam", "arjun.s@example.com", 71, "Good energy; available weekends only.", ["English", "Tamil"]],

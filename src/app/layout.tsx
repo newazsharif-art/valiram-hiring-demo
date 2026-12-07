@@ -10,8 +10,8 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
-  title: "Valiram Hiring",
-  description: "Valiram × Opus recruitment demo: Flow 1 (Publish JD) and Flow 1b (Shortlist)",
+  title: "Hiring Demo",
+  description: "Opus recruitment demo: Flow 1 (Publish JD) and Flow 1b (Shortlist)",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

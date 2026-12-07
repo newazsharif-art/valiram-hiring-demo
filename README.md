@@ -1,6 +1,6 @@
-# Valiram Hiring: demo web app (Flow 1 and Flow 1b)
+# Hiring Demo: demo web app (Flow 1 and Flow 1b)
 
-Runnable frontend for the Valiram × Opus recruitment demo, built from the Claude Design mockup
+Runnable frontend for the Opus recruitment demo, built from the Claude Design mockup
 (10 screens, dark Material UI). It runs against an **in-app mock backend with an Opus simulator**,
 shaped like the future backend, so a real Opus integration can replace it without UI changes.
 

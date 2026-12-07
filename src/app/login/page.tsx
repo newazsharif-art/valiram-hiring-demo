@@ -34,7 +34,7 @@ function LoginForm() {
       <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2, p: 3 }}>
         <Box>
           <Typography component="h1" variant="h5" sx={{ fontWeight: 500 }}>
-            Valiram Hiring
+            Hiring Demo
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Enter the demo access code to continue.

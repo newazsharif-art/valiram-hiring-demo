@@ -257,7 +257,7 @@ export default function RequisitionDetailPage() {
                   </Box>
                 </Box>
                 <Typography color="text.secondary" sx={{ fontSize: 13 }}>
-                  Demo: instead of posting to LinkedIn, Indeed, JobStreet and Valiram Careers, Opus generates this job post as a PDF (LinkedIn-style layout). Real site posting comes after the demo.
+                  Demo: instead of posting to LinkedIn, Indeed, JobStreet and the company careers site, Opus generates this job post as a PDF (LinkedIn-style layout). Real site posting comes after the demo.
                 </Typography>
                 <JobPostPreview r={r} />
                 <Accordion disableGutters sx={{ maxWidth: 820 }}>

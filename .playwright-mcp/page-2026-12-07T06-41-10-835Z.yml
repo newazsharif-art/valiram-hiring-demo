@@ -1,0 +1,13 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - heading "Valiram Hiring" [level=1] [ref=e6]
+    - paragraph [ref=e7]: Enter the demo access code to continue.
+  - generic [ref=e8]:
+    - generic:
+      - text: Access code
+      - generic [aria-hidden]: "*"
+    - generic [ref=e9]:
+      - textbox "Access code" [active] [ref=e10]
+      - group [aria-hidden]:
+        - generic: Access code *
+  - button "Continue" [disabled]

@@ -116,7 +116,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Opus workspace
         <br />
         <Box component="b" sx={{ color: "text.primary", fontWeight: 500 }}>
-          Valiram · Recruitment
+          Recruitment
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mt: 0.5, color: "#b0bec5", fontWeight: 500 }}>
           <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#90a4ae" }} />
@@ -138,9 +138,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-hidden
               sx={(theme) => ({ width: 36, height: 36, borderRadius: "50%", bgcolor: "rgba(255,255,255,.2)", display: "grid", placeItems: "center", fontWeight: 700, flex: "none", ...theme.applyStyles("dark", { bgcolor: "#90caf9", color: "#0b1c2c" }) })}
             >
-              V
+              H
             </Box>
-            <Typography sx={{ fontSize: { xs: 17, sm: 20 }, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Valiram Hiring</Typography>
+            <Typography sx={{ fontSize: { xs: 17, sm: 20 }, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Hiring Demo</Typography>
           </Box>
           <Box
             component="span"

@@ -1,0 +1,60 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link [ref=f1e5] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f1e6]: V
+        - paragraph [ref=f1e7]: Valiram Hiring
+      - generic [ref=f1e8]: Flow 1 · Publish JD
+      - button "Switch to dark theme" [ref=f1e9] [cursor=pointer]
+      - link "Notifications, 0 open tasks" [ref=f1e12] [cursor=pointer]:
+        - /url: /tasks
+      - button "Signed in as Siti Rahman, HR recruiter. Switch role" [ref=f1e16] [cursor=pointer]:
+        - generic [ref=f1e17]: SR
+        - generic [ref=f1e18]:
+          - generic [ref=f1e19]: Siti Rahman
+          - generic [ref=f1e20]: HR recruiter
+  - generic [ref=f1e21]:
+    - navigation "Main" [ref=f1e23]:
+      - list [ref=f1e24]:
+        - link "Home" [ref=f1e25] [cursor=pointer]:
+          - /url: /
+        - link "My tasks" [ref=f1e31] [cursor=pointer]:
+          - /url: /tasks
+        - link "Requisitions" [ref=f1e37] [cursor=pointer]:
+          - /url: /requisitions
+        - link "Candidates" [ref=f1e43] [cursor=pointer]:
+          - /url: /candidates
+        - link "Settings" [ref=f1e49] [cursor=pointer]:
+          - /url: /settings
+      - separator [ref=f1e55]
+      - link "Presenter panel Demo only" [ref=f1e56] [cursor=pointer]:
+        - /url: /demo
+        - generic [ref=f1e60]:
+          - generic [ref=f1e61]: Presenter panel
+          - paragraph [ref=f1e62]: Demo only
+      - generic [ref=f1e63]:
+        - text: Opus workspaceValiram · Recruitment
+        - generic [ref=f1e64]: Opus simulator (mock)
+    - main [ref=f1e66]:
+      - generic [ref=f1e68]:
+        - heading "Requisitions" [level=1] [ref=f1e70]
+        - paragraph [ref=f1e71]: Every job description submitted to Flow 1. HR sees all; a hiring manager sees their own.
+      - region "Requisition list" [ref=f1e72]:
+        - generic [ref=f1e73]:
+          - group "Filter by stage" [ref=f1e74]:
+            - button "All (0)" [pressed] [ref=f1e75] [cursor=pointer]
+            - button "AI pre-check (0)" [ref=f1e77] [cursor=pointer]
+            - button "With HR (0)" [ref=f1e79] [cursor=pointer]
+            - button "Returned to HM (0)" [ref=f1e81] [cursor=pointer]
+            - button "Rejected (0)" [ref=f1e83] [cursor=pointer]
+            - button "Live (0)" [ref=f1e85] [cursor=pointer]
+          - generic [ref=f1e87]:
+            - generic: Search ID, store or HM
+            - generic [ref=f1e88]:
+              - searchbox "Search ID, store or HM" [ref=f1e89]
+              - group [aria-hidden]:
+                - generic: Search ID, store or HM
+        - status [ref=f1e90]:
+          - progressbar [ref=f1e91]
+          - paragraph [ref=f1e94]: Loading…

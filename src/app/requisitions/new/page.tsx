@@ -152,7 +152,7 @@ function NewRequisitionInner() {
             <Typography variant="h2">What happens next</Typography>
             <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column", gap: 1.5 }}>
               {[
-                ["AI pre-check", "Wording, Valiram rules (no CV, degree or SPM demands), content in the wrong place, quality", false],
+                ["AI pre-check", "Wording, company rules (no CV, degree or SPM demands), content in the wrong place, quality", false],
                 ["HR verification", "An HR recruiter approves, edits or returns it with comments", true],
                 ["Job posting · JD live", "Demo: Opus creates a LinkedIn-style job post as a PDF, with the KitaHQ apply link", false],
               ].map(([t, d, h], i) => (

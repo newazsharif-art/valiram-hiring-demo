@@ -1,0 +1,43 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - banner [ref=f2e3]:
+      - generic [ref=f2e4]:
+        - link [ref=f2e5] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=f2e6]: V
+          - paragraph [ref=f2e7]: Valiram Hiring
+        - generic [ref=f2e8]: Flow 1 · Publish JD
+        - button "Switch to light theme" [ref=f2e9] [cursor=pointer]
+        - link "Notifications, 0 open tasks" [ref=f2e12] [cursor=pointer]:
+          - /url: /tasks
+          - generic [ref=f2e13]: "0"
+        - button "Signed in as Jason Lim, Hiring manager · KLIA. Switch role" [ref=f2e16] [cursor=pointer]:
+          - generic [ref=f2e17]: JL
+          - generic [ref=f2e18]:
+            - generic [ref=f2e19]: Jason Lim
+            - generic [ref=f2e20]: Hiring manager · KLIA
+    - generic [ref=f2e21]:
+      - navigation "Main" [ref=f2e23]:
+        - list [ref=f2e24]:
+          - link "Home" [ref=f2e25] [cursor=pointer]:
+            - /url: /
+          - link "My tasks" [ref=f2e31] [cursor=pointer]:
+            - /url: /tasks
+          - link "Requisitions" [ref=f2e37] [cursor=pointer]:
+            - /url: /requisitions
+          - link "New requisition" [ref=f2e43] [cursor=pointer]:
+            - /url: /requisitions/new
+        - separator [ref=f2e49]
+        - link "Presenter panel Demo only" [ref=f2e50] [cursor=pointer]:
+          - /url: /demo
+          - generic [ref=f2e54]:
+            - generic [ref=f2e55]: Presenter panel
+            - paragraph [ref=f2e56]: Demo only
+        - generic [ref=f2e57]:
+          - text: Opus workspaceValiram · Recruitment
+          - generic [ref=f2e58]: Opus simulator (mock)
+      - main [ref=f2e60]:
+        - status [ref=f2e61]:
+          - progressbar [ref=f2e62]
+          - paragraph [ref=f2e65]: Loading…
+  - alert [ref=f2e66]

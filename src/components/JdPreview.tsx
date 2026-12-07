@@ -62,10 +62,10 @@ export function JobPostPreview({ r }: { r: Requisition }) {
       sx={{ maxWidth: 640, width: "100%", boxSizing: "border-box", bgcolor: "#fff", color: "#1d1d1d", border: "1px solid #d0d0d0", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,.25)", p: 3, display: "flex", flexDirection: "column", gap: 1.75 }}
     >
       <Box sx={{ display: "flex", gap: 1.75, alignItems: "center" }}>
-        <Box sx={{ width: 56, height: 56, borderRadius: 2, bgcolor: "#263238", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 22, flex: "none" }}>V</Box>
+        <Box sx={{ width: 56, height: 56, borderRadius: 2, bgcolor: "#263238", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 22, flex: "none" }}>C</Box>
         <Box sx={{ minWidth: 0 }}>
           <Box sx={{ fontSize: 20, fontWeight: 600, lineHeight: 1.25 }}>{r.role}</Box>
-          <Box sx={{ fontSize: 14, color: "#444" }}>Valiram · {r.store}, {r.region === "Pahang" ? "Pahang" : "Kuala Lumpur area"} (On-site)</Box>
+          <Box sx={{ fontSize: 14, color: "#444" }}>Company · {r.store}, {r.region === "Pahang" ? "Pahang" : "Kuala Lumpur area"} (On-site)</Box>
           <Box sx={{ fontSize: 13, color: "#5c5c5c" }}>
             Posted {formatMyt(r.posting?.generated_at, "date")} · {r.department}
           </Box>

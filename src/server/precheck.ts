@@ -1,6 +1,6 @@
 /**
  * Rule-based stand-in for the Opus "AI pre-check" step (Agentic Review / Opus Agent).
- * Scope per context §4 Flow 1 step 3: wording/compliance, Valiram rules,
+ * Scope per context §4 Flow 1 step 3: wording/compliance, company rules,
  * content in the wrong place, and quality. Structural checks are done by form validation.
  */
 import type { Finding, JdSections } from "@/domain/types";
@@ -15,7 +15,7 @@ const DISCRIMINATORY: [RegExp, string][] = [
   [/\b(good[- ]looking|attractive|pretty|handsome|fair[- ]skinned?|height|weight|slim)\b/i, "looks requirement"],
 ];
 
-const VALIRAM_RULES: [RegExp, string][] = [
+const COMPANY_RULES: [RegExp, string][] = [
   [/^(?!.*\bno\s+cv\b).*\b(cv|resume)\b/i, "CV demand"],
   [/\b(degree|diploma|spm|stpm)\b/i, "degree/SPM demand"],
 ];
@@ -74,11 +74,11 @@ export function runPrecheck(
       : { code: "wording", result: "pass", title: "No discriminatory wording", detail: "No age, gender, race, religion or looks requirements" },
   );
 
-  const vr = scan(parts, VALIRAM_RULES);
+  const vr = scan(parts, COMPANY_RULES);
   findings.push(
     vr.length
-      ? { code: "valiram", result: "fail", title: "Valiram rules", detail: vr.join("; ") }
-      : { code: "valiram", result: "pass", title: "Valiram rules met", detail: "No CV, degree or SPM demands" },
+      ? { code: "company_rules", result: "fail", title: "Company rules", detail: vr.join("; ") }
+      : { code: "company_rules", result: "pass", title: "Company rules met", detail: "No CV, degree or SPM demands" },
   );
 
   const wp = scan(parts, WRONG_PLACE);

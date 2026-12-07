@@ -1,0 +1,45 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=e6]: V
+          - paragraph [ref=e7]: Valiram Hiring
+        - generic [ref=e8]: Flow 1 · Publish JD
+        - button "Switch to light theme" [ref=e9] [cursor=pointer]
+        - link "Notifications, 0 open tasks" [ref=e12] [cursor=pointer]:
+          - /url: /tasks
+          - generic [ref=e13]: "0"
+        - button "Signed in as Siti Rahman, HR recruiter. Switch role" [ref=e16] [cursor=pointer]:
+          - generic [ref=e17]: SR
+          - generic [ref=e18]:
+            - generic [ref=e19]: Siti Rahman
+            - generic [ref=e20]: HR recruiter
+    - generic [ref=e21]:
+      - navigation "Main" [ref=e23]:
+        - list [ref=e24]:
+          - link "Home" [ref=e25] [cursor=pointer]:
+            - /url: /
+          - link "My tasks" [ref=e31] [cursor=pointer]:
+            - /url: /tasks
+          - link "Requisitions" [ref=e37] [cursor=pointer]:
+            - /url: /requisitions
+          - link "Candidates" [ref=e43] [cursor=pointer]:
+            - /url: /candidates
+          - link "Settings" [ref=e49] [cursor=pointer]:
+            - /url: /settings
+        - separator [ref=e55]
+        - link "Presenter panel Demo only" [ref=e56] [cursor=pointer]:
+          - /url: /demo
+          - generic [ref=e60]:
+            - generic [ref=e61]: Presenter panel
+            - paragraph [ref=e62]: Demo only
+        - generic [ref=e63]:
+          - text: Opus workspaceValiram · Recruitment
+          - generic [ref=e64]: Opus simulator (mock)
+      - main [ref=e66]:
+        - status [ref=e67]:
+          - progressbar [ref=e68]
+          - paragraph [ref=e71]: Loading…
+  - alert [ref=e72]
